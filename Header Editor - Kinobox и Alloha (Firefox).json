@@ -1,0 +1,36 @@
+{
+  "request": [],
+  "sendHeader": [
+    {
+      "name": "Search - Kinobox",
+      "group": "Search",
+      "enable": true,
+      "ruleType": "modifySendHeader",
+      "condition": {
+        "domain": [
+          "api.kinobox.tv"
+        ]
+      },
+      "isFunction": true,
+      "code": "const source = detail.originUrl || detail.documentUrl;\nif (!source) return;\nconst page = new URL(source);\nif (page.protocol !== 'https:' && page.protocol !== 'http:') return;\nif (![\"marycheff.github.io\",\"127.0.0.1\"].includes(page.hostname)) return;\nif (new URL(detail.url).hostname !== \"api.kinobox.tv\") return;\nfor (let i = val.length - 1; i >= 0; i--) {\n  if (val[i].name.toLowerCase() === 'referer') val.splice(i, 1);\n}\nval.push({name: 'Referer', value: \"https://tapeop.dev/\"});"
+    },
+    {
+      "name": "Search - Alloha",
+      "group": "Search",
+      "enable": true,
+      "ruleType": "modifySendHeader",
+      "condition": {
+        "domain": [
+          "sansa.standoffyc.com"
+        ],
+        "resourceTypes": [
+          "sub_frame"
+        ]
+      },
+      "isFunction": true,
+      "code": "if (detail.type !== 'sub_frame' || detail.parentFrame !== 0) return;\nconst source = detail.originUrl || detail.documentUrl;\nif (!source) return;\nconst page = new URL(source);\nif (page.protocol !== 'https:' && page.protocol !== 'http:') return;\nif (![\"marycheff.github.io\",\"127.0.0.1\"].includes(page.hostname)) return;\nif (new URL(detail.url).hostname !== \"sansa.standoffyc.com\") return;\nfor (let i = val.length - 1; i >= 0; i--) {\n  if (val[i].name.toLowerCase() === 'referer') val.splice(i, 1);\n}\nval.push({name: 'Referer', value: \"https://tapeop.dev/\"});"
+    }
+  ],
+  "receiveHeader": [],
+  "receiveBody": []
+}
