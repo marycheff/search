@@ -1,0 +1,63 @@
+{
+  "version": 2,
+  "items": [
+    {
+      "kind": "profile",
+      "profile": {
+        "name": "Headerly - Alloha",
+        "enabled": true,
+        "emoji": "🎞️",
+        "ruleActionType": "modifyHeaders",
+        "priority": 1,
+        "requestHeaderModGroups": [
+          {
+            "type": "checkbox",
+            "items": [
+              {
+                "enabled": true,
+                "name": "Referer",
+                "operation": "set",
+                "value": "https://tapeop.dev/"
+              }
+            ]
+          }
+        ],
+        "filters": {
+          "topDomains": {
+            "type": "checkbox",
+            "items": [
+              {
+                "enabled": true,
+                "value": "marycheff.github.io"
+              },
+              {
+                "enabled": true,
+                "value": "127.0.0.1"
+              }
+            ]
+          },
+          "requestDomains": {
+            "type": "checkbox",
+            "items": [
+              {
+                "enabled": true,
+                "value": "sansa.standoffyc.com"
+              }
+            ]
+          },
+          "resourceTypes": {
+            "items": [
+              {
+                "value": [
+                  "sub_frame"
+                ],
+                "enabled": true
+              }
+            ],
+            "type": "checkbox"
+          }
+        }
+      }
+    }
+  ]
+}
