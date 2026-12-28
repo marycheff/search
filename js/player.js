@@ -34,21 +34,16 @@ export function renderMovieTitle(movie, container) {
 	}
 }
 
-// Создаёт кнопки источников, активирует предпочтённый (Turbo → сохранённый → первый)
+// Создаёт кнопки источников, выбирает сохранённый источник или первый доступный
 export function setupSourceButtons(sources) {
 	const sourcesElement = document.getElementById("player-sources")
 	const contentElement = document.getElementById("player-content")
 
 	if (!sourcesElement || !contentElement) return
 
-	let preferredSourceIndex = sources.findIndex((source) => source.type === "Turbo")
-
-	if (preferredSourceIndex === -1) {
-		const preferredSource = localStorage.getItem(STORAGE_KEYS.PREFERRED_SOURCE)
-		preferredSourceIndex = sources.findIndex((source) => source.type === preferredSource)
-	}
-
-	if (preferredSourceIndex === -1) preferredSourceIndex = 0
+	const preferredSource = localStorage.getItem(STORAGE_KEYS.PREFERRED_SOURCE)
+	const savedIndex = sources.findIndex((source) => source.type === preferredSource)
+	const preferredSourceIndex = savedIndex === -1 ? 0 : savedIndex
 
 	sources.forEach((source, index) => {
 		const sourceButton = document.createElement("button")
@@ -61,12 +56,12 @@ export function setupSourceButtons(sources) {
 		}
 
 		sourceButton.addEventListener("click", () => {
+			localStorage.setItem(STORAGE_KEYS.PREFERRED_SOURCE, source.type)
 			if (sourceButton.classList.contains("selected")) return
 
 			sourcesElement.querySelectorAll(".source-button").forEach((btn) => btn.classList.remove("selected"))
 			sourceButton.classList.add("selected")
 
-			localStorage.setItem(STORAGE_KEYS.PREFERRED_SOURCE, source.type)
 			selectSource(source, contentElement)
 		})
 
